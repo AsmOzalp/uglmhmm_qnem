@@ -1,0 +1,61 @@
+=== Application 1: Full Spanish Motor Portfolio (uglmhmm_qnem v0.2.0) ===
+Backend: {'numba_enabled': True, 'numba_version': '0.60.0'}
+Full Portfolio: M=40,284 policies, N=122,935 obs | Train (yr<=4): 109,651 obs (mean NClaims1=0.03120) | Test (yr=5): 13,284 policies (239 claims, mean=0.01799)
+Train PanelDataset summary: {'n_entities': 40284, 'n_obs': 109651, 'n_transitions': 69367, 'T_min': 1, 'T_median': 3.0, 'T_mean': 2.721949160957204, 'T_max': 4, 'n_single_obs_entities': 10466, 'is_balanced': False}
+
+Fitting panel baselines (GLMM marginal, GLMM shared-parameter, Static Mixture K=2)...
+  Random-Intercept Poisson GLMM (marg. exit): sigma_u=1.8736, gamma_exit=0.0000 (7.5s)
+  Shared-Param. Random-Intercept GLMM: sigma_u=1.8207, gamma_exit=0.1882 (29.2s)
+Fitting Pooled Poisson GLM (K=1)...
+Fitting U-GLM-HMM Homog. Poisson (K=2)...
+Fitting U-GLM-HMM AR Diag-Ref Poisson (K=2)...
+Fitting U-GLM-HMM AR Diag-Ref Poisson (K=3)...
+Fitting U-GLM-HMM AR Extended Poisson (K=3)...
+Fitting U-GLM-HMM Homog. NB2 (K=2)...
+
+--- Part 1A: Full-Portfolio Claim Frequency (M=40,284; Year-5 Causal Filter w/ Past Survival) ---
+                                            n_params          aic        bic_N        bic_M  oos_ll_per_obs  mean_deviance    rmse  cal_ratio  elapsed_sec
+model                                                                                                                                                     
+Random-Intercept Poisson GLMM (marg. exit)        12  148518.0863  148633.3470  148621.3308         -0.0760         0.1285  0.1581     1.2615       7.4750
+Shared-Param. Random-Intercept GLMM               13  148179.9953  148304.8610  148291.8435         -0.0755         0.1278  0.1579     0.9477      29.2459
+Static Finite-Mixture Poisson (K=2)               23  153269.6968  153490.6131  153467.5821         -0.0820         0.1394  0.1577     1.6812       0.0817
+Pooled Poisson GLM (K=1)                          11  151175.6505  151281.3062  151270.2913         -0.0933         0.1554  0.1609     1.5842       0.0000
+U-GLM-HMM Homog. Poisson (K=2)                    25  148032.2851  148272.4116  148247.3779         -0.0746         0.1281  0.1577     1.2084      49.7713
+U-GLM-HMM AR Diag-Ref Poisson (K=2)               33  147966.8370  148283.8039  148250.7594         -0.0765         0.1324  0.1583     1.2777      77.9873
+U-GLM-HMM AR Diag-Ref Poisson (K=3)               53  146246.1105  146755.1786  146702.1071         -0.0746         0.1273  0.1580     1.0521     528.1825
+U-GLM-HMM AR Extended Poisson (K=3)               65  146120.4284  146744.7572  146679.6696         -0.0738         0.1270  0.1577     1.0549     232.3902
+U-GLM-HMM Homog. NB2 (K=2)                        27  147958.1265  148217.4630  148190.4266         -0.0731         0.1256  0.1570     1.0874      74.2570
+
+--- Past-Survival Ablation on Year-5 Causal Filter (Full Portfolio) ---
+U-GLM-HMM Homog. Poisson (K=2)         | No-Surv: LL=-0.0761, Dev=0.1311, Cal=1.5640 | With-Surv: LL=-0.0746, Dev=0.1281, Cal=1.2084
+U-GLM-HMM AR Diag-Ref Poisson (K=3)    | No-Surv: LL=-0.0752, Dev=0.1284, Cal=1.4397 | With-Surv: LL=-0.0746, Dev=0.1273, Cal=1.0521
+U-GLM-HMM Homog. NB2 (K=2)             | No-Surv: LL=-0.0758, Dev=0.1318, Cal=1.6160 | With-Surv: LL=-0.0731, Dev=0.1256, Cal=1.0874
+
+--- Causal Quantile Pseudo-Residuals (Surviving Cohort) ---
+  Pooled Poisson GLM (K=1)            -> {'n_obs': 66420, 'mean': -0.02681398857872802, 'std': 0.9770351215923524, 'skewness': -0.03836666075319798, 'kurtosis_excess': 0.23260038416464646, 'ks_stat': 0.013858532418351, 'ks_pvalue': 1.6458104707883463e-11, 'lag1_autocorr': 0.014819592318113365}
+  U-GLM-HMM Homog. Poisson (K=2)      -> {'n_obs': 66420, 'mean': -0.0154838815374098, 'std': 0.9818289349625346, 'skewness': -0.0772413571675602, 'kurtosis_excess': -0.027696894558265406, 'ks_stat': 0.0075195958045514155, 'ks_pvalue': 0.0010881428643974812, 'lag1_autocorr': -0.000312573601533831}
+  U-GLM-HMM Homog. NB2 (K=2)          -> {'n_obs': 66420, 'mean': -0.013903318633279156, 'std': 0.9824013570380089, 'skewness': -0.07951900190794556, 'kurtosis_excess': -0.04120965839392188, 'ks_stat': 0.007098532312322381, 'ks_pvalue': 0.0024655658410757068, 'lag1_autocorr': 0.0023807097233162263}
+
+=== Part 1B: Full-Portfolio Tweedie (p=1.5) Aggregate Cost ===
+Fitting Pooled Tweedie GLM (K=1)...
+Fitting U-GLM-HMM Homog. Tweedie (K=2)...
+Fitting U-GLM-HMM AR Diag-Ref Tweedie (K=2)...
+
+--- Part 1B: Full-Portfolio Tweedie Aggregate Cost Comparison ---
+                                     n_params          aic        bic_N        bic_M  oos_ll_per_obs  mean_deviance    rmse  cal_ratio  elapsed_sec
+model                                                                                                                                              
+Pooled Tweedie GLM (K=1)                   12  144433.8730  144549.1337  144537.1175         -0.0655         0.8203  0.1684     2.2392       0.0000
+U-GLM-HMM Homog. Tweedie (K=2)             27  143563.3890  143822.7256  143795.6892         -0.0606         0.6943  0.1686     1.5334      55.3006
+U-GLM-HMM AR Diag-Ref Tweedie (K=2)        35  141907.7202  142243.8972  142208.8500         -0.0652         0.8088  0.1682     2.2262     133.7750
+
+--- Solver Convergence Diagnostics (uglmhmm_qnem) ---
+        panel                               model  converged  n_iter  n_fallbacks  scaled_grad_inf_norm  elapsed_sec
+   Motor-Freq            Pooled Poisson GLM (K=1)       True       1            0          1.452544e-07     0.000000
+   Motor-Freq      U-GLM-HMM Homog. Poisson (K=2)       True       9            1          1.494514e-05    49.771321
+   Motor-Freq U-GLM-HMM AR Diag-Ref Poisson (K=2)       True       9            1          1.406435e-05    77.987272
+   Motor-Freq U-GLM-HMM AR Diag-Ref Poisson (K=3)      False      24            6          1.719568e-04   528.182475
+   Motor-Freq U-GLM-HMM AR Extended Poisson (K=3)       True      11            2          1.932379e-05   232.390160
+   Motor-Freq          U-GLM-HMM Homog. NB2 (K=2)       True       9            1          2.938028e-05    74.257022
+Motor-Tweedie            Pooled Tweedie GLM (K=1)       True       1            0          1.452544e-07     0.000000
+Motor-Tweedie      U-GLM-HMM Homog. Tweedie (K=2)       True       9            1          1.347274e-05    55.300611
+Motor-Tweedie U-GLM-HMM AR Diag-Ref Tweedie (K=2)       True      11            2          6.473639e-05   133.774953

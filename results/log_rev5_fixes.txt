@@ -1,0 +1,79 @@
+D:\uglmhmm_qnem\benchmarks\rev5_fixes_qnem.py:206: RuntimeWarning: divide by zero encountered in log
+  log_or = np.log(or_df.select_dtypes(include=[np.number]).to_numpy())
+D:\uglmhmm_qnem\benchmarks\rev5_fixes_qnem.py:206: RuntimeWarning: invalid value encountered in log
+  log_or = np.log(or_df.select_dtypes(include=[np.number]).to_numpy())
+=== Revision 5 Verification Suite (uglmhmm_qnem v0.2.0) ===
+Backend: {'numba_enabled': True, 'numba_version': '0.60.0'}
+
+=== 1) PBC K-Scan: K in {2, 3, 4, 5, 6} (Gamma, Diag-Ref + logGap + Exit) ===
+  K=2 | nu=31 | conv=True | AIC=5173.76 | BIC=5337.82 | OOS_LL=-1.8734 | Dev=0.5010 | tr_ACF1=0.654 | te_ACF1=0.533 (13.4s)
+  K=3 | nu=50 | conv=True | AIC=4478.97 | BIC=4743.59 | OOS_LL=-1.7876 | Dev=0.4368 | tr_ACF1=0.430 | te_ACF1=0.353 (18.3s)
+  K=4 | nu=71 | conv=True | AIC=4183.26 | BIC=4559.02 | OOS_LL=-1.6923 | Dev=0.3981 | tr_ACF1=0.315 | te_ACF1=0.215 (38.2s)
+  K=5 | nu=94 | conv=True | AIC=4043.06 | BIC=4540.54 | OOS_LL=-1.7282 | Dev=0.4056 | tr_ACF1=0.227 | te_ACF1=0.181 (38.0s)
+  K=6 | nu=119 | conv=False | AIC=3939.37 | BIC=4569.16 | OOS_LL=-1.6630 | Dev=0.3762 | tr_ACF1=0.135 | te_ACF1=0.104 (60.7s)
+
+=== 2) PBC K=3 Aligned Cluster Bootstrap (B=100) vs. Sandwich SE ===
+  Bootstrap progress: 25/100 (116.6s)
+  Bootstrap progress: 50/100 (230.0s)
+  Bootstrap progress: 75/100 (357.3s)
+  Bootstrap progress: 100/100 (490.1s)
+                  param     est  sandwich_se  naive_se  boot_sd  boot_iqr_se
+emit[state_0]:intercept -0.0701       0.0634    0.0502   0.2647       0.2874
+    emit[state_0]:age_z -0.0246       0.0253    0.0150   0.0424       0.0353
+   emit[state_0]:female -0.3222       0.0634    0.0507   0.2231       0.2457
+ emit[state_0]:trt_drug  0.0190       0.0688    0.0308   0.1027       0.1050
+emit[state_0]:albumin_z -0.0499       0.0249    0.0181   0.0424       0.0289
+emit[state_0]:protime_z  0.0681       0.0129    0.0159   0.0642       0.0513
+  disp[state_0]:log_phi -2.3882       0.0905    0.0630   0.1532       0.1245
+emit[state_1]:intercept  0.7449       0.0821    0.0567   0.4340       0.5178
+    emit[state_1]:age_z -0.1337       0.0348    0.0224   0.0705       0.0752
+   emit[state_1]:female -0.0920       0.0925    0.0610   0.4114       0.5045
+ emit[state_1]:trt_drug -0.0433       0.0901    0.0451   0.1593       0.1653
+emit[state_1]:albumin_z -0.1316       0.0345    0.0208   0.0559       0.0657
+emit[state_1]:protime_z  0.2778       0.0532    0.0296   0.0835       0.0743
+  disp[state_1]:log_phi -1.9285       0.1044    0.0746   0.1913       0.1718
+emit[state_2]:intercept  2.2929       0.1372    0.1027   0.3119       0.2493
+    emit[state_2]:age_z -0.1450       0.0729    0.0379   0.0978       0.0978
+   emit[state_2]:female  0.0014       0.1537    0.1007   0.2941       0.1982
+ emit[state_2]:trt_drug -0.1463       0.1432    0.0740   0.1962       0.1939
+emit[state_2]:albumin_z -0.0617       0.0707    0.0444   0.0813       0.0796
+emit[state_2]:protime_z  0.1510       0.0823    0.0367   0.1245       0.1221
+  disp[state_2]:log_phi -0.9798       0.1109    0.0801   0.1623       0.1453
+exit[state_0]:intercept -4.9628       0.6480    0.6447   1.2848       0.8246
+    exit[state_0]:age_z  1.4418       0.5189    0.4586   0.8982       0.7107
+exit[state_0]:albumin_z -0.1654       0.4707    0.4142   0.5812       0.4485
+exit[state_1]:intercept -3.3573       0.3118    0.2843   0.5909       0.4687
+    exit[state_1]:age_z  0.0184       0.4006    0.2753   0.4713       0.4480
+exit[state_1]:albumin_z -0.7947       0.3256    0.2621   0.5095       0.3857
+exit[state_2]:intercept -2.0121       0.2409    0.2181   0.2644       0.2590
+    exit[state_2]:age_z -0.0480       0.1804    0.1398   0.2786       0.2443
+exit[state_2]:albumin_z -1.2775       0.1900    0.1890   0.2051       0.1836
+
+=== 3) Sandwich SE vs. Naive SE 95% Coverage Simulation (R=200) ===
+  Well-specified Gamma (K=2)                   | n_ok=200 | Sandwich=94.33% (MCSE 0.66%) | Naive=94.83% (MCSE 0.64%) (323.6s)
+  Misspecified: NB2 data -> Poisson fit (K=2)  | n_ok=200 | Sandwich=36.75% (MCSE 1.12%) | Naive=22.08% (MCSE 1.00%) (237.3s)
+
+=== 4) K=3 Unbalanced Gamma: Diag-Ref vs. Extended Paired MCSE (R=50) ===
+  DGP-A (Diag-Ref):
+    beta_rmse  | DR=   0.0431 | EX=   0.0433 | Diff(DR-EX)=  -0.0002 (MCSE=0.0004, t=-0.45)
+    disp_rmse  | DR=   0.0351 | EX=   0.0354 | Diff(DR-EX)=  -0.0002 (MCSE=0.0007, t=-0.30)
+    aic        | DR=4140.4860 | EX=4143.4209 | Diff(DR-EX)=  -2.9349 (MCSE=0.4144, t=-7.08)
+    bic        | DR=4250.8200 | EX=4268.1463 | Diff(DR-EX)= -17.3263 (MCSE=0.4158, t=-41.67)
+    oos_ll     | DR=  -2.3111 | EX=  -2.3134 | Diff(DR-EX)=  +0.0023 (MCSE=0.0009, t=+2.70)
+    ari        | DR=   0.5944 | EX=   0.5892 | Diff(DR-EX)=  +0.0051 (MCSE=0.0048, t=+1.06)
+  DGP-B (Target-Dep.):
+    beta_rmse  | DR=   0.0516 | EX=   0.0441 | Diff(DR-EX)=  +0.0075 (MCSE=0.0020, t=+3.69)
+    disp_rmse  | DR=   0.0497 | EX=   0.0372 | Diff(DR-EX)=  +0.0125 (MCSE=0.0036, t=+3.49)
+    aic        | DR=4175.4421 | EX=4157.0892 | Diff(DR-EX)= +18.3529 (MCSE=1.3886, t=+13.22)
+    bic        | DR=4285.8340 | EX=4281.8800 | Diff(DR-EX)=  +3.9540 (MCSE=1.3873, t=+2.85)
+    oos_ll     | DR=  -2.3267 | EX=  -2.3171 | Diff(DR-EX)=  -0.0096 (MCSE=0.0019, t=-5.06)
+    ari        | DR=   0.5571 | EX=   0.5917 | Diff(DR-EX)=  -0.0346 (MCSE=0.0070, t=-4.96)
+
+=== 5) Full Motor Portfolio (M=40,284): (a) AR Diag-Ref K=3 & (b) Static Mix Tweedie K=2 ===
+  5a) Fitting AR Diag-Ref Poisson (K=3, max_iter=400)...
+  AR Diag-Ref K=3 | conv=False | n_iter=24 | fallbacks=6 | scaled_grad=1.81e-04 | time=556.6s | AIC=146253.01 | BIC_N=146762.08
+  AR Diag-Ref K=3 Year-5 Causal OOS: {'oos_ll_per_obs': -0.07474381343539716, 'mean_deviance': 0.12761153960882102, 'rmse': 0.15804894818776444, 'cal_ratio': 1.0585593150700483}
+  5b) Fitting Static Finite-Mixture Tweedie (p=1.5, K=2) on full portfolio...
+  Static Mix Tweedie (K=2) | nu=25 | iters=80 | time=95.8s | AIC=143610.36 | BIC_N=143850.49 | OOS_LL=-0.0594 | Dev=0.6656 | RMSE=0.1668 | Cal=1.1447
+
+=== All Revision 5 checks completed. ===

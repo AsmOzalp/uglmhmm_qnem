@@ -1,0 +1,3 @@
+setting,n_reps,sandwich_cov_pct,sandwich_mcse_pct,naive_cov_pct,naive_mcse_pct
+Well-specified Gamma (K=2),200,94.33333333333334,0.6624658266841302,94.83333333333334,0.6405042332479051
+Misspecified: NB2 data -> Poisson fit (K=2),200,36.75,1.1226905695780747,22.083333333333332,0.9950849339046266

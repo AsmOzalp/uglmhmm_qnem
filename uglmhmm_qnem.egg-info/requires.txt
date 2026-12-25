@@ -1,0 +1,10 @@
+numpy>=1.23
+scipy>=1.10
+pandas>=1.5
+
+[dev]
+pytest>=7.0
+numba>=0.58
+
+[numba]
+numba>=0.58
